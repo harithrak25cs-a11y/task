@@ -1,0 +1,5 @@
+number1 = int(input("enter a num1:"))
+number2 = int(input("enter a num2:"))
+number3 = int(input("enter a num3:"))
+print("smallest num is ",min(number1,number2,number3))
+print("largest num is ",max(number1,number2,number3))
