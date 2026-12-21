@@ -1,31 +1,40 @@
 '''
 #Find the biggest of three numbers.
-num1 = int(input("Enter num 1:"))
-num2 = int(input("Enter num 2:"))
-num3 = int(input("Enter num 3:"))
-if num1>num3 and num1>num2:
-    print(f"{num1} num1 is greater than {num2} num2 and {num3} num3" )
-elif num2>num3:
-    print(f"{num2} num2 is bigger")
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+c = int(input("Enter third number: "))
+
+if a >= b and a >= c:
+    print(f"Biggest number is {a}")
+elif b >= a and b >= c:
+    print(f"Biggest number is {b}")
 else:
-    print(f"{num3} num3 is bigger")
+    print(f"Biggest number is {c}")
 '''
 '''
 #Count the number of digits in a number.
-n = eval(input("enter a number:"))
-count = 0
-while n>0:
-    count=count+1
-    n=n//10
-print(count)
+num = int(input("Enter a number: "))
+
+num = abs(num)
+
+if num == 0:
+    count = 1
+else:
+    count = 0
+    while num > 0:
+        num = num // 10
+        count += 1
+
+print(f"Number of digits: {count}")
 '''
 '''
 #Check whether a number is divisible by both 5 and 11.
-number = int(input("Enter a num:"))
-if number%5==0 and number%11:
-    print("it is divisible")
+num = int(input("Enter a number: "))
+
+if num % 5 == 0 and num % 11 == 0:
+    print(f"{num} is divisible by both 5 and 11")
 else:
-    print("it is not divisible")
+    print(f"{num} is not divisible by both 5 and 11")
 '''
 '''
 #Print all even numbers from 1 to 100.
@@ -35,11 +44,17 @@ for i in range(2,101,2):
 '''
 #Find the factorial of a number.
 
-num = int(input("enter a number:"))
-fact=1
-for i in range(1,num+1):
-    fact=fact*i
-    print("The factorial of",num,"is:",fact)
+num = int(input("Enter a number: "))
+
+if num < 0:
+    print("Factorial is not possible for negative numbers")
+else:
+    fact = 1
+
+    for i in range(1, num + 1):
+        fact = fact * i
+
+    print(f"Factorial of {num} is {fact}")
 '''
 '''
 #Print the Fibonacci series.
@@ -55,11 +70,16 @@ for i in range(n):
 '''
 '''
  #Check whether a year is a leap year.
-year = int(input("enter a year"))
-if year%4==0:
-    print("leap year")
+year = int(input("Enter a year: "))
+
+if year % 400 == 0:
+    print(f"{year} is a leap year")
+elif year % 100 == 0:
+    print(f"{year} is not a leap year")
+elif year % 4 == 0:
+    print(f"{year} is a leap year")
 else:
-    print("non leap year")
+    print(f"{year} is not a leap year")
 '''
 '''
 #Print the multiplication table of a number.
@@ -70,13 +90,14 @@ for i in range(1,11):
 '''
 '''
 #Check whether a number is positive, negative or zero.
-num = int(input("enter a number"))
-if num>0:
-    print(f"number is postive", {num})
-elif num<0:
-    print(f"number is negative ",{num})
+num = int(input("Enter a number: "))
+
+if num > 0:
+    print(f"{num} is positive")
+elif num < 0:
+    print(f"{num} is negative")
 else:
-    print(f"num is zero",{num})
+    print(f"{num} is zero")
 
     
 '''
@@ -99,24 +120,26 @@ else:
 '''
 #Check whether a number is prime.
 num = int(input("Enter a number: "))
-count =0
-for i in range(1,num+1):
-    if(num%i==0):
-        count=count+1
-if(count==2):
-    print(num,"is a prime number")
+
+if num <= 1:
+    print(f"{num} is not a prime number")
 else:
-    print(num,"is not a prime number")
+    for i in range(2, num):
+        if num % i == 0:
+            print(f"{num} is not a prime number")
+            break
+    else:
+        print(f"{num} is a prime number")
 '''
 '''
 #Reverse a two-digit number.
-num = int(input("Enter a number"))
-a=0
-while(num>0):
-    r=num%10
-    a=(a*10)+r
-    num=num//10
-print("The reverse of the number is:",a)
+num = int(input("Enter a two-digit number: "))
+
+if 10 <= num <= 99:
+    reverse = (num % 10) * 10 + (num // 10)
+    print(f"Reversed number: {reverse}")
+else:
+    print("Please enter a valid two-digit positive number")
 '''
 '''
 #Find the smallest of three numbers.
@@ -128,11 +151,17 @@ print("largest num is ",max(number1,number2,number3))
 '''
 '''
 # Find the sum of digits of a number.
-n = int(input("Enter N: "))
-total = 0
-for i in range(1, n + 1):
-    total += i
-    print("Sum:", total)
+num = int(input("Enter a number: "))
+
+num = abs(num)
+sum = 0
+
+while num > 0:
+    digit = num % 10
+    sum = sum + digit
+    num = num // 10
+
+print(f"Sum of digits: {sum}")
 '''
 '''
 #sum of digits of num
